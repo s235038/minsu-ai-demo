@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="民宿、飯店與汽車旅館業者的免費自助試用入口：用虛構資料體驗旅客問答、需求摘要、示範後台，並估算可能節省的回覆工時。">
+  <title>旅宿 AI 接待｜業者 3 分鐘自助試用</title>
+  <style>
+    :root{color-scheme:light;font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#183329;background:#f2f6f2;line-height:1.65}
+    *{box-sizing:border-box}body{margin:0}a{color:#0b6248;text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #197d66;outline-offset:3px}
+    .shell{width:min(100% - 2rem, 61rem);margin:auto}
+    header{background:#123c32;color:white;padding:2.6rem 0 3rem}
+    .eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.1em;color:#b1e7d0}
+    h1{font-size:clamp(1.85rem,5vw,3.1rem);line-height:1.25;margin:.65rem 0 1rem}h2{font-size:1.45rem;margin:0 0 .5rem}h3{font-size:1.05rem;margin:.2rem 0}.subhead{max-width:44rem;margin:0;color:#e7f1eb}
+    .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:.7rem;border:1px solid #b5cbbf;padding:.75rem 1rem;min-height:3rem;font-weight:700;background:#fff;color:#174434}.primary{background:#f1c868;color:#183329;border-color:#f1c868}.secondary{background:transparent;color:#fff;border-color:#8fbdab}
+    main{padding:2rem 0 3rem}.note{border:1px solid #dfc783;background:#fff9e9;border-radius:.85rem;padding:1rem 1.2rem;margin-bottom:2rem}.note p{margin:.4rem 0}
+    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0 2rem}
+    .card{border:1px solid #ccddd1;border-radius:1rem;padding:1.25rem;background:#fff;box-shadow:0 4px 18px rgba(30,70,50,.04)}
+    .count{display:flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:#cce9d9;color:#14513d;font-weight:900}
+    .card p,.muted{color:#52665b}.card p{margin:.35rem 0 1rem}.card a{font-weight:750}
+    .scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+    .scenario{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;text-align:left;padding:1rem;border-radius:.7rem;background:#fff;border:1px solid #c6d8cb;color:#183329}
+    .scenario:hover{border-color:#188464}.scenario span{color:#52665b;font-size:.9rem}
+    .calculator{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+    .controls label{font-weight:700;display:block;margin:.65rem 0 .25rem}
+    .controls input{width:100%;accent-color:#17634e}
+    output{font-variant-numeric:tabular-nums}.estimate{background:#e9f5ed;padding:1.2rem;border-radius:.8rem;align-self:start}
+    .big{font-size:clamp(1.7rem,5vw,2.45rem);font-weight:850;color:#15533c;display:block;line-height:1.25}
+    .footnote{font-size:.86rem;color:#52665b}
+    .offer{margin-top:2rem}.offer ul{padding-left:1.25rem}.offer p{margin:.4rem 0}
+    .copy{border:0;background:#15583e;color:#fff;border-radius:.6rem;padding:.7rem 1rem;font-weight:700;min-height:2.8rem}
+    #copy-preview{width:100%;height:7rem;resize:vertical;margin:.8rem 0;border:1px solid #acc1b1;border-radius:.6rem;padding:.7rem}
+    footer{border-top:1px solid #cadbd0;padding:1.5rem 0;color:#52665b;font-size:.88rem}
+    @media(max-width:700px){.steps,.calculator{grid-template-columns:1fr}.scenarios{grid-template-columns:1fr}header{padding:2rem 0 2.5rem}.hero-actions .btn{flex:1 1 100%}}
+  </style>
+</head>
+<body>
+  <header><div class="shell">
+    <div class="eyebrow">台灣旅宿業者適用 · 免費 · 無須登入</div>
+    <h1>3 分鐘看看：接待系統<br>能幫你的櫃台做什麼？</h1>
+    <p class="subhead">用虛構旅客提問，體驗常見問題回覆、住宿需求整理與老闆後台交接。手機直接打開，不必安裝軟體，也不用提供旅客資料。</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="./" id="try-demo">立即開啟互動展示</a>
+      <a class="btn secondary" href="#how">先看怎麼試</a>
+    </div>
+  </div></header>
+  <main class="shell">
+    <div class="note">
+      <strong>先說明：這是測試版，不是正式接單工具。</strong>
+      <p>目前展示採規則式問答與同一瀏覽器內的示範後台；沒有連接真正的 LINE、生成式 AI、訂房庫存或金流。只能使用虛構資料，請勿輸入真實旅客個資、訂單與聯絡方式。</p>
+    </div>
+    <section id="how" aria-labelledby="how-title">
+      <h2 id="how-title">照 3 步驟自己操作</h2>
+      <div class="steps">
+        <div class="card"><span class="count">1</span><h3>扮演旅客發問</h3><p>開啟展示頁，點幾個範例，或輸入平常客人常問的問題。</p><a href="./">打開旅客示範</a></div>
+        <div class="card"><span class="count">2</span><h3>整理入住需求</h3><p>在展示頁選「開始示範諮詢」，用虛構日期、晚數與人數測試補問和摘要。</p><a href="./">試試需求整理</a></div>
+        <div class="card"><span class="count">3</span><h3>切換老闆工作台</h3><p>在同一個展示頁切到「老闆管理區」，查看示範案件、狀態與館規編輯。</p><a href="./">查看完整展示</a></div>
+      </div>
+    </section>
+    <section aria-labelledby="scenario-title">
+      <h2 id="scenario-title">先試這四道問題</h2>
+      <p class="muted">點按可複製測試題目，再貼到展示頁問答框；越接近你實際遇到的問題越有參考價值。</p>
+      <div class="scenarios">
+        <button class="scenario" type="button" data-question="請問停車方便嗎？可以帶寵物入住嗎？"><strong>同時問兩件事</strong><span>停車＋寵物</span></button>
+        <button class="scenario" type="button" data-question="我們 2 位大人、1 位小孩想住兩晚，入住時間能晚一點嗎？"><strong>多人住宿需求</strong><span>人數＋晚數＋特殊時段</span></button>
+        <button class="scenario" type="button" data-question="連假還有房嗎？房價是多少？能不能保證有房？"><strong>需要人工確認</strong><span>房況與報價不能亂承諾</span></button>
+        <button class="scenario" type="button" data-question="想取消訂房，可以全額退款嗎？"><strong>高風險問題</strong><span>退款應交由業者確認</span></button>
+      </div>
+      <p role="status" id="scenario-status" class="muted" aria-live="polite"></p>
+    </section>
+    <section class="card" aria-labelledby="estimate-title">
+      <h2 id="estimate-title">估算櫃台可能省下多少回覆時間</h2>
+      <p class="muted">下面是<strong>自行調整的假設</strong>，不是實測成效，也不代表能減少人力或費用。試用時要用真實計時結果校正。</p>
+      <div class="calculator">
+        <div class="controls">
+          <label for="daily">每天重複詢問數：<output id="daily-view" for="daily">30</output> 則</label>
+          <input id="daily" type="range" min="0" max="100" step="5" value="30">
+          <label for="manual">人工每則回覆時間：<output id="manual-view" for="manual">2</output> 分鐘</label>
+          <input id="manual" type="range" min="0.5" max="5" step="0.5" value="2">
+          <label for="automatable">適合由系統先回覆的比例：<output id="rate-view" for="automatable">50</output>%</label>
+          <input id="automatable" type="range" min="0" max="100" step="10" value="50">
+          <label for="review">每則檢查／接手花費：<output id="review-view" for="review">0.5</output> 分鐘</label>
+          <input id="review" type="range" min="0" max="5" step="0.5" value="0.5">
+        </div>
+        <div class="estimate">
+          <span class="muted">假設可節省時間</span>
+          <output id="day-saved" class="big" aria-live="polite">22.5 分鐘／日</output>
+          <span class="muted">以每月 30 天估算</span>
+          <output id="month-saved" class="big">11.3 小時／月</output>
+          <p class="footnote">計算方式：每日詢問數 × 可先處理比例 × max(人工回覆分鐘 − 審閱分鐘, 0)。未計入系統建置、訂閱、維護、漏答與人工覆核成本。</p>
+        </div>
+      </div>
+    </section>
+    <section class="card offer" aria-labelledby="offer-title">
+      <h2 id="offer-title">想讓這套工具變成你們館的版本？</h2>
+      <p>目前正在尋找願意協助驗證的民宿、飯店與汽車旅館。先免費體驗公開展示；是否進入七天流程輔導，再依館方需求確認。</p>
+      <ul>
+        <li>免費自助展示：用虛構問答和示範後台自行體驗。</li>
+        <li>七天輔導試用參考價：<strong>每館 NT$1,500／次</strong>，含一次導入、最多 10 則館方核准的常見問答及回顧；實際內容需另行確認，並非線上購買。</li>
+        <li>不包含正式 LINE 串接、真實 AI 模型、公開客戶後台、即時房況與金流，這些均尚未對外開放。</li>
+      </ul>
+      <p class="muted">想洽談時，可以先把以下文字複製，透過你與網站經營者既有的聯絡管道傳送。本站不會收集或傳送填寫資料。</p>
+      <label for="copy-preview">試用需求訊息</label>
+      <textarea id="copy-preview" readonly>您好，我已經體驗旅宿 AI 自助展示，想了解 7 天試用。我的業態是民宿／飯店／汽車旅館，最希望減少的重複工作是：＿＿＿。希望先確認試用範圍、費用、隱私和後續維護方式。</textarea>
+      <button class="copy" type="button" id="copy-inquiry">複製試用詢問文字</button>
+      <p role="status" class="footnote" id="copy-status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer><div class="shell">獨立試用展示 · 所有館名與示範資料均屬虛構 · 無追蹤碼、外部 API 或表單資料收集。 <a href="./">回到互動展示</a></div></footer>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const inputs = ['daily','manual','automatable','review'];
+    const number = value => Number(value).toLocaleString('zh-TW',{maximumFractionDigits:1});
+    const recalc = () => {
+      const [daily,manual,rate,review] = inputs.map(id=>Number($(id).value));
+      $('daily-view').value=number(daily);
+      $('manual-view').value=number(manual);
+      $('rate-view').value=number(rate);
+      $('review-view').value=number(review);
+      const minutes=daily*rate/100*Math.max(manual-review,0);
+      $('day-saved').value=number(minutes)+' 分鐘／日';
+      $('month-saved').value=number(minutes*30/60)+' 小時／月';
+    };
+    inputs.forEach(id=>$(id).addEventListener('input',recalc));
+    recalc();
+    async function copy(text,el,status){
+      try{
+        await navigator.clipboard.writeText(text);
+        $(status).textContent='已複製，可貼到展示頁或訊息中。';
+      }catch{
+        el.focus();el.select?.();
+        $(status).textContent='瀏覽器禁止自動複製；已選取文字，請長按並點選「複製」。';
+      }
+    }
+    document.querySelectorAll('[data-question]').forEach(button=>button.addEventListener('click',()=>{
+      const input=$('copy-preview');input.value=button.dataset.question;
+      void copy(input.value,input,'scenario-status');
+    }));
+    $('copy-inquiry').addEventListener('click',()=>{
+      const txt='您好，我已經體驗旅宿 AI 自助展示，想了解 7 天試用。我的業態是民宿／飯店／汽車旅館，最希望減少的重複工作是：＿＿＿。希望先確認試用範圍、費用、隱私和後續維護方式。';
+      const input=$('copy-preview');input.value=txt;
+      void copy(txt,input,'copy-status');
+    });
+  </script>
+</body></html>

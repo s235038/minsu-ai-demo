@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - 'minsu_ai_v3.html'
+      - 'pilot.html'
       - 'tests/**'
       - 'package*.json'
       - 'playwright.config.cjs'
@@ -30,6 +31,7 @@ jobs:
           name: hospitality-demo-html
           path: |
             minsu_ai_v3.html
+            pilot.html
             docs/v4-trial-guide.md
           if-no-files-found: error
       - name: Build the public index.html
@@ -38,6 +40,7 @@ jobs:
           mkdir -p _site
           cp minsu_ai_v3.html _site/
           cp minsu_ai_v3.html _site/index.html
+          cp pilot.html _site/pilot.html
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'push'
         with:

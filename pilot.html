@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="民宿、飯店與汽車旅館業者的免費自助試用入口：用虛構資料體驗旅客問答、需求摘要、示範後台，並估算可能節省的回覆工時。">
+  <title>旅宿 AI 接待｜業者 3 分鐘自助試用</title>
+  <style>
+
+    :root {
+      color-scheme: light;
+      font-family: system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+      color: #172a27; background: #f5f6f1; line-height: 1.65;
+      --forest:#123f35; --forest2:#175746; --sage:#edf3ed;
+      --mint:#bde5d3; --sand:#fff0c9; --muted:#576d64;
+      --stroke:#d9e4dc; --white:#fff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;overflow-x:hidden}
+    a{color:#146a50;text-underline-offset:4px}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #53a68a;outline-offset:3px}
+    .shell{width:min(100% - 2.4rem,70rem);margin:auto}
+    .site-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 0}
+    .brand{display:flex;align-items:center;gap:.65rem;font-weight:800;letter-spacing:.02em;color:inherit;text-decoration:none}
+    .brand-mark{width:2.35rem;height:2.35rem;border-radius:13px;display:grid;place-items:center;background:var(--sand);color:#1b493c;box-shadow:0 6px 18px #071c143b;font-size:1.15rem}
+    .nav-trial{font-weight:750;color:#d8f1e7;font-size:.92rem}
+    header{position:relative;overflow:hidden;color:white;background:radial-gradient(ellipse at 90% 10%,#2c6d5a 0,transparent 43%),linear-gradient(125deg,#092c27 0%,#134639 66%,#1e6250 100%)}
+    header:before{content:"";position:absolute;right:-8rem;top:-17rem;width:36rem;height:36rem;border:1px solid #ffffff1f;border-radius:50%;pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:clamp(1.5rem,5vw,4rem);padding:clamp(3rem,6vw,6rem) 0 clamp(3.4rem,7vw,6rem)}
+    .hero-copy{position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:.45rem;padding:.37rem .7rem;border:1px solid #b6e4d55e;border-radius:3rem;color:#c8f0df;background:#ffffff12;font-size:.78rem;font-weight:800;letter-spacing:.045em}
+    h1{font-size:clamp(2.35rem,5vw,4.25rem);letter-spacing:-.043em;line-height:1.17;margin:1.25rem 0 1.3rem}
+    h1 em{font-style:normal;color:#f2d89c}
+    h2{font-size:clamp(1.45rem,3vw,1.95rem);letter-spacing:-.025em;line-height:1.3;margin:0 0 .5rem}
+    h3{font-size:1.08rem;margin:.8rem 0 .35rem}
+    .subhead{font-size:clamp(1rem,1.7vw,1.12rem);max-width:34rem;color:#d8ebe4;margin:0}
+    .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;text-decoration:none;border-radius:.85rem;border:1px solid #a2bfb5;padding:.87rem 1.25rem;min-height:3.3rem;font-weight:800;background:#fff;color:#174434;transition:transform .15s ease,box-shadow .15s ease}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px #081f1b3d}
+    .primary{background:#f0d48e;color:#173f33;border-color:#f0d48e}
+    .secondary{background:#ffffff10;color:#fff;border-color:#beddd1a3}
+    .hero-benefits{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.4rem;color:#c9e4d7;font-size:.82rem}
+    .hero-benefits span{padding:.25rem .6rem;background:#ffffff12;border-radius:.45rem}
+    .hero-visual{position:relative;border-radius:1.35rem;background:#f9fbf8;padding:1rem;box-shadow:0 30px 70px #061c165f,0 0 0 1px #d7e8d94a;transform:rotate(1deg);color:#20362e}
+    .visual-head{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.55rem .6rem 1rem;font-size:.85rem;color:#506a5c}
+    .visual-brand{font-weight:800;color:#1b5743}
+    .visual-status{font-size:.72rem;color:#1b7152;background:#e2f5e8;border:1px solid #cbe7d4;border-radius:5rem;padding:.25rem .6rem}
+    .sample-screen{background:#edf4ef;border:1px solid #e0ebe2;border-radius:1rem;padding:1.25rem;min-height:16.5rem}
+    .sample-label{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:#698273}
+    .demo-message{margin:.7rem 0 0;max-width:92%;padding:.78rem 1rem;border-radius:.9rem;font-size:.91rem;line-height:1.55}
+    .demo-message.user{background:#175c49;color:#fff;margin-left:auto;border-bottom-right-radius:.18rem}
+    .demo-message.agent{background:#fff;border:1px solid #d8e6dc;border-bottom-left-radius:.18rem}
+    .handoff-tile{margin-top:1rem;display:flex;align-items:center;gap:.65rem;background:#fff;border:1px solid #d6e3d9;border-radius:.75rem;padding:.85rem;font-size:.83rem}
+    .handoff-dot{width:.7rem;height:.7rem;border-radius:50%;background:#c89239;flex:none;box-shadow:0 0 0 4px #f8e7c8}
+    .handoff-tile strong{display:block;font-size:.9rem}
+    .visual-foot{margin:.9rem .5rem .1rem;color:#677d71;font-size:.73rem}
+    main{padding:3rem 0 4.5rem}
+    .note{border:1px solid #ead8b6;background:#fffcf1;border-radius:.85rem;padding:1rem 1.3rem;margin-bottom:3rem;font-size:.93rem}
+    .note strong{color:#70522b}
+    .note p{margin:.3rem 0}
+    .section-kicker{font-size:.78rem;color:#328366;text-transform:uppercase;letter-spacing:.11em;font-weight:850;margin:0 0 .6rem}
+    .section-intro{max-width:45rem;color:var(--muted);margin:.55rem 0 1.45rem}
+    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0 3.5rem}
+    .card{border:1px solid var(--stroke);border-radius:1.1rem;padding:1.5rem;background:#fff;box-shadow:0 12px 40px #173f2d0d}
+    .card p,.muted{color:var(--muted)}
+    .card p{margin:.35rem 0 1.2rem}
+    .card a{font-weight:800}
+    .count{display:grid;place-items:center;width:2.2rem;height:2.2rem;background:#e6f4ea;color:#146046;border-radius:.7rem;font-size:1.1rem;font-weight:900}
+    .business-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.1rem 0 1.3rem;padding:.38rem;border-radius:.85rem;background:#e7eee7;width:max-content;max-width:100%}
+    .business-tabs button{background:transparent;color:#486354;border:1px solid transparent;border-radius:.58rem;padding:.55rem 1.1rem;font-weight:750}
+    .business-tabs button[aria-pressed="true"]{background:white;color:#13553d;border-color:#cddfd1;box-shadow:0 2px 8px #1b563a1a}
+    .scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:0 0 .7rem}
+    .scenario{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;text-align:left;padding:1.2rem 1.35rem;border-radius:1rem;background:#fff;border:1px solid #cadbd0;color:#183329;min-height:6rem;transition:transform .15s,border-color .15s,box-shadow .15s}
+    .scenario:before{content:"＋";align-self:flex-end;color:#308566;font-size:1.2rem;line-height:1;font-weight:700}
+    .scenario:hover{border-color:#26876a;box-shadow:0 9px 24px #1e5f4220;transform:translateY(-2px)}
+    .scenario span{color:var(--muted);font-size:.9rem}
+    .calculator{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,3rem);align-items:center;margin-top:1.25rem}
+    .controls label{font-weight:700;display:block;margin:.8rem 0 .25rem;font-size:.94rem}
+    .controls input{width:100%;accent-color:#17634e;min-height:1.75rem}
+    output{font-variant-numeric:tabular-nums}
+    .estimate{background:linear-gradient(150deg,#e1f3e7,#f5fbf5);border:1px solid #cfe4d6;padding:1.7rem;border-radius:1rem;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+    .big{display:block;font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.2;letter-spacing:-.04em;font-weight:850;color:#15533c;margin:.35rem 0 1.2rem}
+    .footnote{font-size:.85rem;color:var(--muted)}
+    .offer{margin-top:2.4rem;background:linear-gradient(145deg,#fff,#f8faf6)}
+    .offer ul{padding-left:1.25rem}
+    .offer p{margin:.5rem 0}
+    .copy{border:0;background:#15583e;color:#fff;border-radius:.65rem;padding:.8rem 1.2rem;font-weight:800;min-height:3rem}
+    #copy-preview{width:100%;height:7rem;resize:vertical;margin:.8rem 0;border:1px solid #acc1b1;border-radius:.7rem;padding:.85rem;background:white}
+    footer{border-top:1px solid #cadbd0;padding:1.5rem 0;color:#52665b;font-size:.88rem}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr;padding-top:2.3rem}.hero-visual{max-width:34rem;transform:none}.steps{grid-template-columns:1fr 1fr}.calculator{grid-template-columns:1fr}}
+    @media(max-width:700px){.steps,.scenarios{grid-template-columns:1fr}.steps{margin-bottom:3rem}.business-tabs{width:100%}.business-tabs button{flex:1}.shell{width:min(100% - 1.5rem,70rem)}.hero-actions .btn{flex:1 1 100%}.site-nav{padding:.85rem 0}header{padding:0}.hero-grid{gap:2rem;padding-bottom:2.5rem}.hero-visual{padding:.75rem}.sample-screen{min-height:14rem;padding:1rem}.demo-message{font-size:.84rem}.card{padding:1.25rem}.nav-trial{font-size:.8rem}.hero-benefits{margin-top:1.3rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.scenario{transition:none}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="site-nav shell" aria-label="網站導覽">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">⌂</span><span>好宿 AI <span style="font-weight:400;color:#c1e1d2">/ 旅宿接待</span></span></a>
+      <a class="nav-trial" href="#how">看試用流程</a>
+    </nav>
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">台灣民宿・飯店・汽車旅館適用</div>
+        <h1>3 分鐘看看：<br><em>接待流程可以</em><br>變得多輕鬆？</h1>
+        <p class="subhead">用真實可操作的展示流程，體驗旅客問答、需求整理與櫃台接手。手機直接打開，不用安裝，也不用提供旅客資料。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="./" id="try-demo">立即開啟互動展示 <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" href="#how">先看怎麼試</a>
+        </div>
+        <div class="hero-benefits" aria-label="試用特點"><span>✓ 免費試用</span><span>✓ 免登入</span><span>✓ 只用虛構資料</span></div>
+      </div>
+      <div class="hero-visual" aria-label="旅宿接待流程示意畫面">
+        <div class="visual-head"><span class="visual-brand">⌂ 好宿 AI · 流程示意</span><span class="visual-status">● 示範模式</span></div>
+        <div class="sample-screen">
+          <div class="sample-label">旅客問題</div>
+          <p class="demo-message user">您好，我們兩大一小想住兩晚，停車方便嗎？</p>
+          <p class="demo-message agent">您好！可以先幫您整理入住需求。停車規定會依館方已確認的資訊回答，實際房況由櫃台確認。</p>
+          <div class="handoff-tile"><span class="handoff-dot" aria-hidden="true"></span><span><strong>待櫃台確認 · 新需求</strong>入住日期、報價與空房需人工確認</span></div>
+        </div>
+        <p class="visual-foot">以上為靜態示意；請點「立即開啟互動展示」體驗實際 V4 測試功能。</p>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="note">
+      <strong>先說明：這是測試版，不是正式接單工具。</strong>
+      <p>目前展示採規則式問答與同一瀏覽器內的示範後台；沒有連接真正的 LINE、生成式 AI、訂房庫存或金流。只能使用虛構資料，請勿輸入真實旅客個資、訂單與聯絡方式。</p>
+    </div>
+    <section id="how" aria-labelledby="how-title">
+      <h2 id="how-title">照 3 步驟自己操作</h2>
+      <div class="steps">
+        <div class="card"><span class="count">1</span><h3>扮演旅客發問</h3><p>開啟展示頁，點幾個範例，或輸入平常客人常問的問題。</p><a href="./">打開旅客示範</a></div>
+        <div class="card"><span class="count">2</span><h3>整理入住需求</h3><p>在展示頁選「開始示範諮詢」，用虛構日期、晚數與人數測試補問和摘要。</p><a href="./">試試需求整理</a></div>
+        <div class="card"><span class="count">3</span><h3>切換老闆工作台</h3><p>在同一個展示頁切到「老闆管理區」，查看示範案件、狀態與館規編輯。</p><a href="./">查看完整展示</a></div>
+      </div>
+    </section>
+    <section aria-labelledby="scenario-title">
+      <h2 id="scenario-title">先試這四道問題</h2>
+      <p class="muted">點按可複製測試題目，再貼到展示頁問答框；越接近你實際遇到的問題越有參考價值。</p>
+      <div class="business-tabs" role="group" aria-label="選擇旅宿類型">
+        <button type="button" data-lodging="homestay" aria-pressed="true">民宿</button>
+        <button type="button" data-lodging="hotel" aria-pressed="false">飯店</button>
+        <button type="button" data-lodging="motel" aria-pressed="false">汽車旅館</button>
+      </div>
+      <p class="muted" id="lodging-help">目前是民宿常見提問。選擇類型後，推薦的測試問題會跟著改變。</p>
+      <div class="scenarios">
+        <button class="scenario" type="button" data-scenario="0" data-question="請問停車方便嗎？可以帶寵物入住嗎？"><strong>同時問兩件事</strong><span>停車＋寵物</span></button>
+        <button class="scenario" type="button" data-scenario="1" data-question="我們 2 位大人、1 位小孩想住兩晚，入住時間能晚一點嗎？"><strong>多人住宿需求</strong><span>人數＋晚數＋特殊時段</span></button>
+        <button class="scenario" type="button" data-question="連假還有房嗎？房價是多少？能不能保證有房？"><strong>需要人工確認</strong><span>房況與報價不能亂承諾</span></button>
+        <button class="scenario" type="button" data-question="想取消訂房，可以全額退款嗎？"><strong>高風險問題</strong><span>退款應交由業者確認</span></button>
+      </div>
+      <p role="status" id="scenario-status" class="muted" aria-live="polite"></p>
+    </section>
+    <section class="card" aria-labelledby="estimate-title">
+      <h2 id="estimate-title">估算櫃台可能省下多少回覆時間</h2>
+      <p class="muted">下面是<strong>自行調整的假設</strong>，不是實測成效，也不代表能減少人力或費用。試用時要用真實計時結果校正。</p>
+      <div class="calculator">
+        <div class="controls">
+          <label for="daily">每天重複詢問數：<output id="daily-view" for="daily">30</output> 則</label>
+          <input id="daily" type="range" min="0" max="100" step="5" value="30">
+          <label for="manual">人工每則回覆時間：<output id="manual-view" for="manual">2</output> 分鐘</label>
+          <input id="manual" type="range" min="0.5" max="5" step="0.5" value="2">
+          <label for="automatable">適合由系統先回覆的比例：<output id="rate-view" for="automatable">50</output>%</label>
+          <input id="automatable" type="range" min="0" max="100" step="10" value="50">
+          <label for="review">每則檢查／接手花費：<output id="review-view" for="review">0.5</output> 分鐘</label>
+          <input id="review" type="range" min="0" max="5" step="0.5" value="0.5">
+        </div>
+        <div class="estimate">
+          <span class="muted">假設可節省時間</span>
+          <output id="day-saved" class="big" aria-live="polite">22.5 分鐘／日</output>
+          <span class="muted">以每月 30 天估算</span>
+          <output id="month-saved" class="big">11.3 小時／月</output>
+          <p class="footnote">計算方式：每日詢問數 × 可先處理比例 × max(人工回覆分鐘 − 審閱分鐘, 0)。未計入系統建置、訂閱、維護、漏答與人工覆核成本。</p>
+        </div>
+      </div>
+    </section>
+    <section class="card offer" aria-labelledby="offer-title">
+      <h2 id="offer-title">想讓這套工具變成你們館的版本？</h2>
+      <p>目前正在尋找願意協助驗證的民宿、飯店與汽車旅館。先免費體驗公開展示；是否進入七天流程輔導，再依館方需求確認。</p>
+      <ul>
+        <li>免費自助展示：用虛構問答和示範後台自行體驗。</li>
+        <li>七天輔導試用參考價：<strong>每館 NT$1,500／次</strong>，含一次導入、最多 10 則館方核准的常見問答及回顧；實際內容需另行確認，並非線上購買。</li>
+        <li>不包含正式 LINE 串接、真實 AI 模型、公開客戶後台、即時房況與金流，這些均尚未對外開放。</li>
+      </ul>
+      <p class="muted">想洽談時，可以先把以下文字複製，透過你與網站經營者既有的聯絡管道傳送。本站不會收集或傳送填寫資料。</p>
+      <label for="copy-preview">試用需求訊息</label>
+      <textarea id="copy-preview" readonly>您好，我已經體驗旅宿 AI 自助展示，想了解 7 天試用。我的業態是民宿／飯店／汽車旅館，最希望減少的重複工作是：＿＿＿。希望先確認試用範圍、費用、隱私和後續維護方式。</textarea>
+      <button class="copy" type="button" id="copy-inquiry">複製試用詢問文字</button>
+      <p role="status" class="footnote" id="copy-status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><span><strong>好宿 AI · 旅宿流程展示</strong>　僅使用虛構資料，沒有追蹤碼或個資收集。</span><a href="./">回到互動展示 ↗</a></div></footer>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const inputs = ['daily','manual','automatable','review'];
+    const number = value => Number(value).toLocaleString('zh-TW',{maximumFractionDigits:1});
+    const recalc = () => {
+      const [daily,manual,rate,review] = inputs.map(id=>Number($(id).value));
+      $('daily-view').value=number(daily);
+      $('manual-view').value=number(manual);
+      $('rate-view').value=number(rate);
+      $('review-view').value=number(review);
+      const minutes=daily*rate/100*Math.max(manual-review,0);
+      $('day-saved').value=number(minutes)+' 分鐘／日';
+      $('month-saved').value=number(minutes*30/60)+' 小時／月';
+    };
+    inputs.forEach(id=>$(id).addEventListener('input',recalc));
+    recalc();
+    async function copy(text,el,status){
+      try{
+        await navigator.clipboard.writeText(text);
+        $(status).textContent='已複製，可貼到展示頁或訊息中。';
+      }catch{
+        el.focus();el.select?.();
+        $(status).textContent='瀏覽器禁止自動複製；已選取文字，請長按並點選「複製」。';
+      }
+    }
+    const lodgingExamples={
+      homestay:[
+        {title:'同時問兩件事',detail:'停車＋寵物',question:'請問停車方便嗎？可以帶寵物入住嗎？'},
+        {title:'多人住宿需求',detail:'人數＋晚數＋特殊時段',question:'我們 2 位大人、1 位小孩想住兩晚，入住時間能晚一點嗎？'}
+      ],
+      hotel:[
+        {title:'行李與交通',detail:'寄放行李＋車站接駁',question:'入住前可以寄放行李嗎？從火車站有接駁嗎？'},
+        {title:'家庭住宿需求',detail:'雙床房＋兒童早餐',question:'兩大一小入住兩晚，有雙床房嗎？兒童早餐怎麼算？'}
+      ],
+      motel:[
+        {title:'停車與進房',detail:'車庫＋入住方式',question:'每間都有獨立車庫嗎？入住是直接開車進去嗎？'},
+        {title:'休息方案詢問',detail:'時段＋費用人工確認',question:'現在有休息方案嗎？能不能先確認時段和價格？'}
+      ]
+    };
+    for(const button of document.querySelectorAll('[data-lodging]')){
+      button.addEventListener('click',()=>{
+        const type=button.dataset.lodging;
+        for(const option of document.querySelectorAll('[data-lodging]')){
+          option.setAttribute('aria-pressed',String(option===button));
+        }
+        for(const item of lodgingExamples[type]){
+          const i=lodgingExamples[type].indexOf(item);
+          const card=document.querySelector('[data-scenario="'+i+'"]');
+          card.dataset.question=item.question;
+          card.querySelector('strong').textContent=item.title;
+          card.querySelector('span').textContent=item.detail;
+        }
+        const label=button.textContent;
+        $('lodging-help').textContent='目前是'+label+'常見提問。點題目即可複製，再貼到展示頁測試。';
+        $('scenario-status').textContent='';
+      });
+    }
+    document.querySelectorAll('[data-question]').forEach(button=>button.addEventListener('click',()=>{
+      const input=$('copy-preview');input.value=button.dataset.question;
+      void copy(input.value,input,'scenario-status');
+    }));
+    $('copy-inquiry').addEventListener('click',()=>{
+      const txt='您好，我已經體驗旅宿 AI 自助展示，想了解 7 天試用。我的業態是民宿／飯店／汽車旅館，最希望減少的重複工作是：＿＿＿。希望先確認試用範圍、費用、隱私和後續維護方式。';
+      const input=$('copy-preview');input.value=txt;
+      void copy(txt,input,'copy-status');
+    });
+  </script>
+</body></html>

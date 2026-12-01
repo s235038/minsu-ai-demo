@@ -36,3 +36,36 @@ test('sample question is available without an external form or API', async ({ pa
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   expect(overflow).toBe(false);
 });
+
+
+test('lodging selection changes sample questions without storing visitor data', async ({ page }) => {
+  await page.goto('/pilot.html');
+  const section = page.getByRole('group', { name: '選擇旅宿類型' });
+  await expect(section.getByRole('button', { name: '民宿' })).toHaveAttribute('aria-pressed', 'true');
+  await section.getByRole('button', { name: '飯店' }).click();
+  await expect(section.getByRole('button', { name: '飯店' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(section.getByRole('button', { name: '民宿' })).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: /行李與交通/ }).click();
+  await expect(page.locator('#copy-preview')).toHaveValue(/入住前可以寄放行李嗎/);
+  await section.getByRole('button', { name: '汽車旅館' }).click();
+  await page.getByRole('button', { name: /休息方案詢問/ }).click();
+  await expect(page.locator('#copy-preview')).toHaveValue(/現在有休息方案嗎/);
+  await section.getByRole('button', { name: '民宿' }).click();
+  await page.getByRole('button', { name: /同時問兩件事/ }).click();
+  await expect(page.locator('#copy-preview')).toHaveValue('請問停車方便嗎？可以帶寵物入住嗎？');
+});
+
+test('premium hero remains a clearly labeled illustration and mobile CTA is usable', async ({ page }) => {
+  await page.goto('/pilot.html');
+  await expect(page.getByText('以上為靜態示意', { exact: false })).toBeVisible();
+  await expect(page.getByText('免費試用', { exact: false })).toBeVisible();
+  const hero = page.locator('.hero-grid');
+  await expect(hero).toBeVisible();
+  const rect = await hero.boundingBox();
+  expect(rect?.width).toBeGreaterThan(250);
+  const screen = await page.evaluate(() => ({
+    available: innerWidth, width: document.documentElement.scrollWidth,
+  }));
+  expect(screen.width).toBeLessThanOrEqual(screen.available + 1);
+  await expect(page.getByRole('link', { name: '立即開啟互動展示' })).toHaveAttribute('href', './');
+});
